@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Puntos & Líneas (UI Mejorada)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>Puntos & Líneas</strong>
+    <div class="right">
+      <button id="zoomOut" title="Zoom out">−</button>
+      <button id="zoomIn"  title="Zoom in">+</button>
+      <button id="zoomReset" title="Reset zoom">Reset</button>
+      <button id="btnClear" class="danger" title="Borrar todos">Limpiar</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="panel">
+      <section class="card">
+  <h2>Añadir punto</h2>
+
+  <div class="add-form">
+    <label class="field">
+      <span class="field-label">X:</span>
+      <input id="xVal" type="number" placeholder="x" />
+    </label>
+
+    <label class="field">
+      <span class="field-label">Y:</span>
+      <input id="yVal" type="number" placeholder="y" />
+    </label>
+
+    <button id="btnAdd">Agregar</button>
+  </div>
+
+  <small class="muted">
+    Tip: Enter en “y” agrega. También puedes hacer clic en el lienzo para agregar.
+  </small>
+</section>
+
+      <section class="card">
+        <h2>Opciones</h2>
+        <label class="chk full">
+          <input id="chkClose" type="checkbox" />
+          Unir inicio y fin (cerrar polígono)
+        </label>
+        <small class="muted">Arrastra un punto para moverlo · Ctrl + arrastrar para mover la cámara.</small>
+      </section>
+
+      <section class="card list-card">
+        <div class="list-head">
+          <h2>Puntos</h2>
+          <span class="muted small" id="countBadge">0</span>
+        </div>
+        <ul id="pointsList" class="points-list"></ul>
+      </section>
+    </aside>
+
+    <section class="canvasWrap">
+      <canvas id="canvas" aria-label="Lienzo de puntos y líneas"></canvas>
+      <div class="hint">
+        Click = agregar · Arrastra = mover · Ctrl + arrastrar = mover cámara · Rueda = zoom · Supr = borrar seleccionado
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
